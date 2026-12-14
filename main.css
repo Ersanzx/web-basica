@@ -1,0 +1,129 @@
+/* :root guarda variables CSS globales para reutilizar colores, 
+bordes o radios fácilmente */
+/* :root guarda variables CSS globales para reutilizar colores, bordes o radios fácilmente */
+:root {
+  --fondo: #f7f5ef;            /* Color de fondo general de la página */
+  --tarjeta: #ffffff;          /* Color de fondo de cada bloque o tarjeta */
+  --texto: #1f2924;            /* Color principal de los textos */
+  --texto-suave: #526059;      /* Color gris verdoso para textos secundarios */
+  --primario: #1b6b50;         /* Color principal de la fundación (verde bosque) */
+  --primario-oscuro: #134e3a;  /* Tono más oscuro para contrastes y hover */
+  --acento: #c86d2d;           /* Color cálido secundario para destacar enlaces */
+  --borde: #dce3de;            /* Color sutil para líneas y bordes */
+  --radio: 16px;               /* Curvatura de las esquinas redondeadas */
+}
+
+/* Regla universal: aplica a todos los elementos y sus pseudo-elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Hace que padding y border entren dentro del ancho total */
+  margin: 0;              /* Quita márgenes por defecto del navegador */
+  padding: 0;             /* Quita rellenos internos por defecto del navegador */
+}
+
+/* Estilos base para todo el cuerpo de la página */
+body {
+  background-color: var(--fondo); /* Usa la variable de color de fondo */
+  color: var(--texto);            /* Usa la variable de color de texto */
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif; /* Tipo de letra */
+  line-height: 1.65;              /* Altura de línea para facilitar la lectura */
+}
+
+.encabezado {
+  text-align: center; /* Centra el texto horizontalmente */
+  padding: 2.75rem 1.5rem; /* Espacio interno arriba/abajo y a los lados */
+  background: linear-gradient(135deg, #134e3a, #1f6f54); /* Degradado diagonal */
+  color: #f8faf9; /* Texto claro para que contraste sobre el fondo oscuro */
+}
+
+/* Etiqueta pequeña arriba del título */
+.sello-fundacion {
+  display: inline-block;    /* Permite aplicar padding y márgenes sin ocupar toda la fila */
+  background-color: rgba(255, 255, 255, 0.14); /* Blanco semitransparente */
+  color: #fde68a; /* Amarillo suave */
+  font-size: 0.85rem; /* Tamaño de letra ligeramente menor */
+  font-weight: 600; /* Grosor seminegrita */
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px; /* Bordes muy redondeados tipo píldora */
+  margin-bottom: 0.8rem; /* Espacio debajo de la etiqueta */
+}
+
+.encabezado h1 {
+  /* clamp() ajusta el tamaño del texto según el ancho de pantalla entre un mínimo y un máximo */
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  line-height: 1.2;
+  margin-bottom: 0.7rem;
+}
+
+.dato-evento {
+  color: #e2ede7;
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+
+/* Tarjetas que agrupan cada sección */
+.bloque {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde); /* Línea fina de contorno */
+  border-radius: var(--radio); /* Esquinas redondeadas */
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px rgba(19, 78, 58, 0.05); /* Sombra suave bajo el bloque */
+}
+
+.bloque h2 {
+  font-size: 1.4rem;
+  color: var(--primario-oscuro);
+  margin-bottom: 0.9rem;
+}
+
+/* Rejilla adaptable para las listas */
+.listas-grid {
+  display: grid; /* Activa CSS Grid para organizar en filas y columnas */
+  /* Crea columnas automáticas de mínimo 240px que se adaptan al espacio disponible */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem; /* Separación entre columnas y filas */
+  margin-top: 1.25rem;
+}
+
+.caja-lista {
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.caja-lista h3 {
+  font-size: 1.05rem;
+  color: var(--primario-oscuro);
+  margin-bottom: 0.5rem;
+}
+
+.caja-lista ul,
+.caja-lista ol {
+  padding-left: 1.25rem; /* Espacio a la izquierda para que se vean las viñetas o números */
+  color: var(--texto-suave);
+}
+
+.caja-lista li {
+  margin-bottom: 0.35rem;
+}
+
+/* Enlace externo */
+.enlace-externo {
+  margin-top: 1.25rem;
+}
+
+.enlace-externo a {
+  color: var(--acento);
+  font-weight: 700;
+  text-decoration: none; /* Quita el subrayado por defecto del enlace */
+  border-bottom: 2px solid transparent; /* Reserva espacio para una línea inferior */
+  transition: border-color 0.2s ease; /* Suaviza el cambio al pasar el cursor */
+}
+
+/* :hover se activa cuando el usuario pasa el mouse encima del elemento */
+.enlace-externo a:hover {
+  border-bottom-color: var(--acento);
+}
